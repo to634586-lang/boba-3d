@@ -338,15 +338,18 @@ window.addEventListener('resize', () => {
 document.addEventListener('click', (e) => {
   const btn = e.target.closest('aside button');
   if (!btn || btn.closest('.actions') || btn.id) return;
-  const box = btn.closest('.grid');
+  const box = btn.closest('.grid') || btn.parentElement;
   if (!box) return;
-  const title = box.previousElementSibling?.textContent || '';
-  if (title.includes('茶底')) {
-    box.querySelectorAll('button').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-  } else {
-    btn.classList.toggle('on');
-  }
+  const heading = box.previousElementSibling?.textContent || '';
+  const isTea = heading.includes('茶底') || [...box.querySelectorAll('button')].some(b => b.textContent.includes('紅茶'));
+  setTimeout(() => {
+    if (isTea) {
+      box.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+    } else {
+      btn.classList.toggle('on');
+    }
+  }, 0);
 }, true);
 </script>
 </body>
